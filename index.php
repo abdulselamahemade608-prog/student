@@ -1,15 +1,19 @@
 <?php
 session_start();
 
-// 1. የዳታቤዝ ግንኙነት (ለRailway የተስተካከለ)
-$host = "mysql.railway.internal"; // ወይም የRailway host አድራሻ
+// እነዚህን መረጃዎች ከRailway Variable ክፍል ወስደህ እዚህ አስገባ
+$host = "mysql.railway.internal"; 
 $user = "root"; 
 $pass = "SjofihxQMCDwyXLHQpFCEPjxTwhEuZBL"; 
 $db   = "railway"; 
+$port = 3306;
 
-$conn = new mysqli($host, $user, $pass, $db);
-if ($conn->connect_error) die("Database Connection Failed: " . $conn->connect_error);
-$error = ""; $success = "";
+// ግንኙነቱን በዚህ መልኩ ያድርጉት
+$conn = new mysqli($host, $user, $pass, $db, $port);
+
+if ($conn->connect_error) {
+    die("Database Connection Failed: " . $conn->connect_error);
+}
 
 // 2. የሰራተኞች መግቢያ (Staff Login)
 if (isset($_POST['staff_login'])) {
